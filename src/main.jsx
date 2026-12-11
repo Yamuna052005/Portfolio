@@ -12,8 +12,8 @@ const linkedin = 'https://www.linkedin.com/in/palepogu-yamuna-61945430b/'
 const email = 'palepoguyamuna@gmail.com'
 const phone = '+919502694672'
 const leetcode = 'https://leetcode.com/u/BZujnnDGkS/'
-const resume = 'https://drive.google.com/file/d/1AWFpDyH1k-gufD1H_lqdRYFT7K7tApku/view?usp=sharing'
-const resumeFile = '/media/Palepogu_Yamuna_Resume.pdf'
+const resume = 'https://drive.google.com/file/d/1bbc-V6NPq-SNwo8EWL3N-HXZJ86ENwnk/view?usp=sharing'
+const resumeFile = '/media/Palepogu_Yamuna_Resume_Updated.pdf'
 const links = [['Home', 'home'], ['About Me', 'about'], ['Skills', 'skills'], ['Projects', 'projects'], ['Contact', 'contact']]
 const skills = [
   ['JavaScript', siJavascript], ['Python', siPython], ['React', siReact],
