@@ -12,8 +12,9 @@ const linkedin = 'https://www.linkedin.com/in/palepogu-yamuna-61945430b/'
 const email = 'palepoguyamuna@gmail.com'
 const phone = '+919502694672'
 const leetcode = 'https://leetcode.com/u/BZujnnDGkS/'
-const resume = 'https://drive.google.com/file/d/1bbc-V6NPq-SNwo8EWL3N-HXZJ86ENwnk/view?usp=sharing'
-const resumeFile = '/media/Palepogu_Yamuna_Resume_Updated.pdf'
+const resumeDriveId = '1bbc-V6NPq-SNwo8EWL3N-HXZJ86ENwnk'
+const resume = `https://drive.google.com/file/d/${resumeDriveId}/view?usp=sharing`
+const resumeDownload = `https://drive.google.com/uc?export=download&id=${resumeDriveId}`
 const links = [['Home', 'home'], ['About Me', 'about'], ['Skills', 'skills'], ['Projects', 'projects'], ['Contact', 'contact']]
 const skills = [
   ['JavaScript', siJavascript], ['Python', siPython], ['React', siReact],
@@ -25,7 +26,6 @@ const tools = [['Git', siGit], ['GitHub', siGithub], ['Postman', siPostman], ['V
 function Github({ size }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24"><path d={siGithub.path} fill="currentColor" /></svg>
 }
-
 function Linkedin({ size }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M7 10v7m4 0v-7m0 3a3 3 0 0 1 6 0v4" stroke="currentColor" strokeWidth="2" fill="none" /><circle cx="7" cy="7" r="1" fill="currentColor" /></svg>
 }
@@ -37,7 +37,6 @@ function External({ href, children, className }) {
 function SectionTitle({ label, children }) {
   return <div className="section-title"><p className="eyebrow">{label}</p><h2>{children}</h2></div>
 }
-
 function GitHubActivity() {
   const [days, setDays] = useState(snapshot.days)
   const [stats, setStats] = useState(snapshot.stats)
@@ -65,7 +64,6 @@ function GitHubActivity() {
     }).catch(() => {})
     return () => controller.abort()
   }, [targetDate])
-
   const end = new Date(updated + 'T00:00:00Z')
   const start = new Date(end)
   start.setUTCDate(end.getUTCDate() - 364 - end.getUTCDay())
@@ -86,7 +84,7 @@ function GitHubActivity() {
       <div><b>{stats.followers}</b><span>Followers</span></div>
       <div><b>{totals}</b><span>Contributions across 53 weeks</span></div>
     </div>
-    <div className="calendar-scroll" tabIndex={0} aria-label="Scrollable GitHub contribution calendar">
+     <div className="calendar-scroll" tabIndex={0} aria-label="Scrollable GitHub contribution calendar">
       <div className="calendar" role="img" aria-label={totals + ' contributions across 53 weeks ending ' + updated}>
         {weeks.map(week => <div className="calendar-week" key={week[0].key}>{week.map(day =>
           <span key={day.key} className={'cell level-' + day.level + (day.future ? ' future' : '')} title={day.future ? undefined : day.key + ' · ' + day.count + ' contributions'} />)}</div>)}
@@ -95,7 +93,6 @@ function GitHubActivity() {
     <div className="calendar-footer"><span>53 weeks through {new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(end)}</span><div>Less {Array.from({length: 5}, (_, level) => <span key={level} className={'cell level-' + level} />)} More</div></div>
   </div>
 }
-
 function Contact() {
   const [draft, setDraft] = useState('')
   function prepareEmail(event) {
@@ -107,7 +104,7 @@ function Contact() {
     setDraft(url)
     window.location.href = url
   }
-  return <section id="contact" className="contact-band"><div className="section contact wrap" data-reveal>
+ return <section id="contact" className="contact-band"><div className="section contact wrap" data-reveal>
     <div>
       <SectionTitle label="CONTACT">Let’s connect</SectionTitle>
       <p>I’m interested in full-stack and frontend development opportunities.</p>
@@ -127,7 +124,6 @@ function Contact() {
     </form>
   </div></section>
 }
-
 function App() {
   const [menu, setMenu] = useState(false)
   const [expanded, setExpanded] = useState(false)
@@ -144,8 +140,7 @@ function App() {
     document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
     return () => observer.disconnect()
   }, [])
-
-  return <>
+return <>
     <a href="#home" className="skip">Skip to content</a>
     <header className="header"><div className="wrap nav-wrap">
       <a className="brand" href="#home" aria-label="Palepogu Yamuna home">Yamuna</a>
@@ -159,7 +154,7 @@ function App() {
           <p className="hero-name">Palepogu Yamuna</p>
           <h1>Full-stack<br />developer</h1>
           <p className="intro">I’m a full-stack developer based in Hyderabad with 300+ hours of hands-on coding. I’ve built a warehouse inventory system with stock validation and an editorial workspace for researching sources and reviewing drafts.</p>
-          <div className="buttons"><External className="button primary" href={resume}>View Resume <ExternalLink size={16} /></External><a className="button outline" href={resumeFile} download="Palepogu_Yamuna_Resume.pdf"><Download size={17} /> Download Resume</a></div>
+          <div className="buttons"><External className="button primary" href={resume}>View Resume <ExternalLink size={16} /></External><External className="button outline" href={resumeDownload}><Download size={17} /> Download Resume</External></div>
           <a className="work-link" href="#projects"><ArrowDown size={16} /> Explore my work</a>
         </div>
         <figure className="hero-portrait">
@@ -173,7 +168,7 @@ function App() {
           <li><span>2022–2026</span><h4>B.Tech, Computer Science and Engineering</h4><p>Sri Padmavati Mahila Visvavidyalayam, Tirupati</p><p className="grade">8.6 / 10 CGPA</p></li>
           <li><span>2020–2022</span><h4>Intermediate, MPC</h4><p>Kasturba Gandhi Balika Vidyalayam &amp; Jr. College, Chinnaganjam</p><p className="grade">94%</p></li>
         </ol></div>
-      </section>
+        </section>
       <section className="section wrap" id="experience">
         <div data-reveal><SectionTitle label="EXPERIENCE">Internships</SectionTitle></div>
         <div className="resume-grid">
